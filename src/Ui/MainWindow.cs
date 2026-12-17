@@ -89,6 +89,7 @@ sealed class MainWindow : Window
             MediaKeyRemap.Remove();
             pad.Stop();
             WebRemote.Stop();
+            WidgetLink.Stop();
         };
         Application.Current.SessionEnding += (_, _) => allowClose = true;
         ticker.Tick += (_, _) => Tick();
@@ -115,6 +116,8 @@ sealed class MainWindow : Window
         WebRemote.Handler = PhoneInput.Handle;
         WebRemote.Disconnected = PhoneInput.ReleaseAll;
         WebRemote.Apply(Config);
+        WidgetLink.Handler = PhoneInput.Handle;
+        WidgetLink.Apply(Config);
         BringToFront();
         BeginStartupHold();
         await Apps.DiscoverAsync();
@@ -208,6 +211,8 @@ sealed class MainWindow : Window
         screenHost.Child = screen.Build();
         hint.Text = screen.Hint;
     }
+
+    public bool Showing(Screen which) => screen == which;
 
     public void ShowModal(Modal next)
     {

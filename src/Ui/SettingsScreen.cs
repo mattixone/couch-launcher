@@ -26,6 +26,8 @@ sealed class SettingsScreen : Screen
             {
                 new(() => $"START WITH WINDOWS:  {(Host.Config.StartAtLogin ? "ON" : "OFF")}", ToggleStartup),
                 new(() => $"CONTROLLER:  {(Host.Config.Controller ? "ON" : "OFF")}", ToggleController),
+                new(() => $"IPHONE WIDGET:  {(Host.Config.WidgetAddress.Length > 0 ? "ON" : "OFF")}",
+                    () => Host.ShowScreen(new WidgetScreen(Host))),
                 new(() => "DRM CHECK", CheckDrm),
                 new(() => "◄ BACK", Back),
             }

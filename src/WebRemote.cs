@@ -115,7 +115,7 @@ static class WebRemote
         return LanAddresses().Select(a => $"http://{a}{suffix}").ToList();
     }
 
-    static IEnumerable<IPAddress> LanAddresses()
+    public static IEnumerable<IPAddress> LanAddresses()
     {
         try
         {
