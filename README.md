@@ -70,6 +70,31 @@ Retroid's link to the Pico isn't involved either way.
   CouchControllerWeb each release. To try changes without releasing, put an
   `index.html` in `CouchLauncherData\web\`. It's used instead, straight away.
 
+## iPhone widget
+
+A Home Screen widget can press a few buttons without opening the phone
+remote: play/pause, volume, mute, home screen, skip back/ahead 10 seconds,
+subtitles, fullscreen and TV power. iPhone widgets can only reach https
+addresses on the internet, so it posts each press to an unlisted
+[ntfy.sh](https://ntfy.sh) address and the launcher listens there. The
+connection goes out from the PC, so nothing on the router changes.
+
+1. Settings › Advanced › **IPHONE WIDGET**. Click the ADDRESS box, paste the
+   widget's address (the phone remote's KEYBOARD can paste into it) and press
+   CONNECT. It says LISTENING once it's linked.
+2. For TV power, press LEARN, point the TV's remote at the RM mini and press
+   its power button once. TEST sends it back. The RM mini has to be on the
+   same Wi-Fi, with **Lock device** off in Broadlink's app.
+
+Good to know:
+
+- Anyone who has the address can press those buttons, so don't share it or
+  commit it. They can't do anything else: no typing, UNLOCK, other keys or PC
+  power. To change it, put a new one in both places.
+- It only works while the PC is awake and signed in with the launcher running.
+- ntfy.sh allows 250 presses a day for free.
+- TV power sends the remote's own button, which on most TVs switches on and off.
+
 ## Live Surfer (live TV from the streaming sites)
 
 A **Live Surfer** tile puts live channels from ABC iview, SBS On Demand,

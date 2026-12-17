@@ -120,6 +120,12 @@ sealed class LauncherConfig
     public string PicoAddress { get; set; } = "couchcommander.local";
     /// <summary>Let the phone remote's POWER menu sleep, restart or shut down the PC.</summary>
     public bool PhoneRemotePower { get; set; } = true;
+    /// <summary>The iPhone widget's unlisted ntfy.sh address. Empty = don't
+    /// listen. Anyone who has it can press the widget's buttons, so it stays
+    /// in this file and out of the repo.</summary>
+    public string WidgetAddress { get; set; } = "";
+    /// <summary>The TV remote's power button, as the RM mini heard it (hex).</summary>
+    public string TvPowerCode { get; set; } = "";
     public List<Tile> Tiles { get; set; } = new();
 
     static readonly JsonSerializerOptions Json = new()
